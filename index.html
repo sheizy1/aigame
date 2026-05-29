@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>帕爪回家 - Paws Home</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden; background: #000;
+  }
+  #gameCanvas {
+    display: block; cursor: pointer;
+    border: none; outline: none;
+    position: fixed; top: 0; left: 0;
+  }
+  body {
+    -webkit-user-select: none; -moz-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  }
+  #loading {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: #0a0a2e;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #FFD700; font-family: sans-serif; z-index: 1000; transition: opacity 0.5s;
+  }
+  #loading.hidden { opacity: 0; pointer-events: none; }
+  #loading h1 { font-size: 24px; margin-bottom: 20px; }
+  #loading .paw { animation: bounce 0.6s infinite alternate; font-size: 30px; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+  #loading .bar { width: 200px; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 15px; }
+  #loading .bar-fill { height: 100%; background: #FFD700; width: 0%; transition: width 0.3s; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="paw">🐾</div>
+  <h1>帕爪回家</h1>
+  <p style="color: #888; font-size: 12px;">Loading...</p>
+  <div class="bar"><div class="bar-fill" id="loadBar"></div></div>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script src="js/data.js?v=3"></script>
+<script src="js/engine.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
+
+<script>
+  var loadProgress = 0;
+  var loadBar = document.getElementById('loadBar');
+  var loadingScreen = document.getElementById('loading');
+  function updateLoading() {
+    loadProgress += Math.random() * 15 + 5;
+    if (loadProgress > 100) loadProgress = 100;
+    loadBar.style.width = loadProgress + '%';
+    if (loadProgress >= 100) {
+      setTimeout(function() {
+        loadingScreen.classList.add('hidden');
+        setTimeout(function() { loadingScreen.style.display = 'none'; }, 500);
+      }, 300);
+    } else { setTimeout(updateLoading, 100 + Math.random() * 200); }
+  }
+  updateLoading();
+</script>
+
+</body>
+</html>
